@@ -68,3 +68,5 @@ Open `http://localhost:4173/`.
 ## Deployment
 
 GitHub Pages serves `main` / root at `https://hussamalraggad.github.io/my_link_tree/`. `.nojekyll` keeps files untouched. Canonical, OG/Twitter URLs, JSON-LD, sitemap and robots all use that origin.
+
+GitHub Pages caches files for 10 minutes and the stylesheet URL is stable, so a browser can briefly pair new HTML with an old cached `styles.css`. Whenever `styles.css` changes, bump the `?v=` query on the stylesheet link in `index.html` to the new hash prefix (`sha256sum styles.css`) so the new CSS is fetched immediately.
