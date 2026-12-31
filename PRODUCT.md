@@ -28,7 +28,7 @@ Software engineering first, with research depth and front-end craft. The page is
 ## Capabilities and Constraints
 
 - Static HTML and CSS plus JSON-LD metadata; no framework, build step, package manager, CDN or third-party request.
-- One small inline script (about 1.5 KB) provides hero eye tracking; without JavaScript the page and resting mascot work identically.
+- One small inline script (about 2.1 KB) provides hero eye tracking; without JavaScript the page and resting mascot work identically.
 - First load is under 100 KB transferred (about 90 KB gzipped): HTML, CSS, two font subsets, three mascot frames, favicon. Eight eye-direction crops (about 58 KB total) load only after the first fine-pointer move.
 - Six channels: Email, GitHub, LinkedIn, Dribbble, Behance, Instagram.
 - Six hosted projects with verified links and honest status labels: five Live, one Prototype (Maison Fourrure).
