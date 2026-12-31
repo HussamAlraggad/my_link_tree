@@ -1,101 +1,70 @@
 # Hussam Alraggad — Links
 
-A one-page contact sheet for Hussam Alraggad's public channels. Warm paper, ink, the colored character mark, and six numbered frames.
+A single-page hub for Hussam Alraggad's channels and six hosted projects. Espresso, paper, tan and rust palette drawn from the brand mark; Bricolage Grotesque display + Archivo body; an illustrated mascot that blinks, looks around and sips Arabic coffee.
 
 **Live:** https://hussamalraggad.github.io/my_link_tree/
 
 ## Stack
 
-- HTML and CSS only, plus a JSON-LD metadata block. No executable JavaScript, no framework, no build step, no package manager.
-- No third-party requests, analytics, cookies, or tracking pixels.
-- One self-hosted font subset, one colored mark, one black watermark, one favicon.
-- About 52 KB transferred on first load; under 100 KB including the social preview, which the page never loads.
+- Static HTML and CSS, one small inline script for the mascot's eye tracking, and a JSON-LD Person block. No framework, build step, package manager, CDN, or third-party request.
+- One self-hosted display font (Bricolage Grotesque subset), one body font (Archivo subset), AVIF mascot frames and favicon.
+- No analytics, cookies, tracking pixels or external assets.
 
 ## Files
 
 ```
-index.html                     page content and metadata
-styles.css                     the complete design system
-assets/fonts/archivo-subset.woff2   30 KB Latin variable subset
-assets/fonts/OFL.txt           Archivo's SIL Open Font License
-assets/mark/color-512.avif     the colored mark in the portrait
-assets/mark/color-256.webp     WebP fallback for the portrait
-assets/mark/black-256.avif     the very faint background watermarks
-assets/icons/favicon-32.png    the tab icon
-assets/og.jpg                  1200x630 social preview, not loaded by the page
-logo/                          original 500x500 SVGs — source only, never loaded by the page
+index.html                     page structure, metadata, inline eye-tracking script
+styles.css                     complete design system
+assets/fonts/                  self-hosted font subsets + OFL licences
+assets/mark/                   mascot frames (rest, sip, blink) + 8 eye-direction crops
+assets/icons/favicon-32.png    tab icon
+assets/og.jpg                  1200x630 social preview (not loaded by the page)
+logo/                          original 500x500 brand mark sources (not loaded by the page)
 ```
 
-## Edit the links
+## Edit the channels
 
-Open `index.html` and find the six `<a class="frame">` blocks. Each block has:
+In `index.html`, each channel is an `<a class="channel">` row with a name, handle and arrow. The first row carries `.is-primary` (Email) and stays the preferred action. Keep visible text and any `aria-label` in sync; external links use `target="_blank" rel="me noopener noreferrer"`.
 
-- `href` — the destination. Email uses `mailto:`; the rest open in a new tab.
-- `aria-label` — the spoken label, including “opens in a new tab” where true.
-- the visible frame number, kind, label, and handle.
+## Edit the projects
 
-Keep the `aria-label` and the visible text in sync. The first frame is `.is-primary` and should remain the email if email stays the preferred action.
+Projects are an ordered list in the `Built & online` section. Each `<article class="project">` carries:
 
-The grid is tuned for six frames: 2 columns × 3 rows on desktop, 1 column on mobile. If you add a seventh frame, adjust the bottom-border rules (`.frame:nth-child(n+5)` and the mobile overrides in `styles.css`) so the final row closes cleanly.
+- index (`01`–`06`) and status (`Live` or `Prototype`, using `.status.is-live` / `.status.is-proto`)
+- title, short description, stack line
+- `Visit` link to the live deployment and `Code` link to the repository
 
-If a handle changes, also update the `sameAs` array in the Person JSON-LD in `index.html`.
+Update both links and the description from verified sources. Current projects: Personal Portfolio, School Learning Platform, Maison Fourrure (prototype), OS Geeks Hub, Cravio, Active Farmer.
 
-## Update the metadata
+## Mascot animation
 
-All absolute URLs point at `https://hussamalraggad.github.io/my_link_tree/`. If the repository name or domain changes, update:
+Three aligned frames in `assets/mark/` drive the hero illustration:
 
-- `<link rel="canonical">`
-- `og:url`, `og:image`, and `twitter:image`
-- the JSON-LD `url`
-- `sitemap.xml`
-- `robots.txt`
+- `mascot-rest.avif` — default state, shown at rest and under reduced motion
+- `mascot-sip.avif` — cup at the mustache; soft-blurs and crossfades in from 21–25%, holds to 55%, and fades back out by 59% of a 9s loop
+- `mascot-blink.avif` — cropped eye-band overlay; blinks briefly at ~12% and ~72%
 
-`assets/og.jpg` is a 1200×630 still of the page. Regenerate it if the design changes.
+Eight cropped eye-direction frames (`look-up.avif`, `look-up_right.avif`, …) load lazily on the first fine-pointer move. The inline script maps the pointer angle to one of eight directions with an angular deadband to avoid jitter, crossfades direction changes over 85ms, and resets to centre when the pointer leaves or the window blurs. Touch devices and `prefers-reduced-motion` keep the resting frame.
+
+If a mascot frame is replaced, keep its 1024×1024 framing aligned; the blink and look crops assume the eye band at x 160–880, y 260–470.
+
+## Accessibility
+
+- Semantic `header`, `main`, `footer`, one `h1`, anchored section headings, skip link.
+- Visible 3px focus outlines per section; all targets at least 44px.
+- Contrast verified on all text/background pairs (paper on espresso 16.2, ink on paper 15.7, paper on rust-deep 5.84, tan on espresso 9.2, brown on paper 8.87).
+- `prefers-reduced-motion` disables entrance, ticker, spark, sip, blink and eye tracking.
 
 ## Run locally
 
-There is no build step. From the repository root:
+No build step:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Then open `http://localhost:4173/`.
+Open `http://localhost:4173/`.
 
 ## Deployment
 
-The site is live on GitHub Pages from `main` / `(root)`. For future content changes, commit and push `main`; Pages rebuilds automatically.
-
-To reproduce the setup on a new repository:
-
-1. Push `main`.
-2. Open **Settings → Pages**.
-3. Set **Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. The site publishes at `https://hussamalraggad.github.io/my_link_tree/`.
-
-`.nojekyll` is included so Pages serves the files as they are. No workflow, no build, no `node_modules`.
-
-## Assets and font
-
-The supplied logo SVGs are 500×500 but each is 300–390 KB because they embed a high-resolution PNG. They remain in `logo/` as source. The page loads only optimized derivatives:
-
-- the colored mark as AVIF with a WebP fallback;
-- the black mark as a 4.6 KB AVIF used at 3.5% opacity for the watermarks;
-- a 32px PNG favicon built from the colored mark on the paper ground.
-
-Archivo is subset to the Latin range and self-hosted. Its OFL license is in `assets/fonts/OFL.txt`.
-
-## Accessibility
-
-- Semantic `main`, one `h1`, a skip link, and a real list of links.
-- Every external link names its destination and the new-tab behavior in `aria-label`.
-- Focus is a 2px brown outline, inset on frames.
-- Functional text is 11px or larger; the footer metadata is 10px; decorative portrait codes are `aria-hidden`.
-- The page has no client-side behavior code; the only script element is JSON-LD metadata.
-- Reduced-motion users get no entrance animation or transitions.
-- The watermark images are decorative and hidden from assistive technology; the mark has empty alt because the name is text beside it.
-- Hover is never required: every link, the primary tag, and all content are visible at rest.
-
-## Brand
-
-The character face — round glasses, large nose, handlebar mustache — is the mark. The colored version leads the page; the black version is the paper watermark; the white version remains in `logo/` for dark surfaces but is not used here. The visible kicker uses the public role **Software engineer / AI software**.
+GitHub Pages serves `main` / root at `https://hussamalraggad.github.io/my_link_tree/`. `.nojekyll` keeps files untouched. Canonical, OG/Twitter URLs, JSON-LD, sitemap and robots all use that origin.

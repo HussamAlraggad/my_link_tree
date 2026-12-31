@@ -1,3 +1,29 @@
+## 2026-12-31 -- Redesign: Open Channel + illustrated mascot
+
+### What was done
+- Replaced the Contact Sheet design with the approved "Open Channel" single-page design: espresso hero, tan ticker, paper channel rows, espresso project ledger, rust-deep footer.
+- Brand palette derived from the colored mark and README (espresso/brown/tan/rust/paper); Bricolage Grotesque ExtraBold display + Archivo body, both self-hosted.
+- Added the illustrated mascot frames supplied via Gemini (rest, sip, blink) plus 8 eye-direction crops; CSS timed loop for sip and blink; inline pointer script loads gaze crops on first fine-pointer move and maps angle to 8 directions; reverts to rest for touch/reduced motion.
+- Updated PRODUCT.md, DESIGN.md, README.md; added new `assets/og.jpg`; updated index meta/OG/Twitter/theme-color and JSON-LD.
+- Fixed sip ghosting by removing the radial alpha mask and clipping the mascot stack with the circle; opaque sip frame fully covers the rest frame.
+- Smoothed motion: sip crossfade now 21–25% / 55–59% with blurred transition and ease; blink shortened to quick pulses; look direction changes use 85ms ease-out and angular hysteresis.
+
+### Interface changes made
+- New page structure and styles, new mascot assets, new font files, updated docs and metadata; old watermark/colored-mark web assets removed (brand sources remain in `logo/`).
+
+### What I struggled with / broke
+- Early mascot CSS/SVG drawings were rejected as AI slop; replaced with professionally illustrated raster frames (candidate generation via Gemini, integrated as aligned AVIF overlays).
+
+### Test status
+```
+first load -> ~116.6 KB raw / ~90 KB gzip (before deferred eye crops)
+eye crops -> 8 x AVIF, ~58 KB total, loaded lazily on first pointer move
+Firefox local preview at 1440x900 and 390x844 -> no horizontal overflow, rest/sip/blink/look states checked
+```
+
+### Handoff to next agent
+- Live site still points at previous deployment until pushed. Push after explicit permission, then verify live and close `coding_stuff-i8r.5`.
+
 ## 2026-11-24 -- Deployed
 
 - Pushed `7edafc3` to `origin/main`.

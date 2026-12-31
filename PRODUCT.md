@@ -8,50 +8,44 @@ web
 
 ## Users
 
-Recruiters and hiring managers, freelance clients, peers in the dev and design community, and anyone who receives Hussam's link in a bio, a message, or on a card. They are almost always on a phone, often on mobile data, and decide in seconds whether to reach out.
+Recruiters and hiring managers, freelance clients, peers in the dev and design community, and anyone who receives Hussam's link in a bio, message, QR code or card. Most arrive on a phone and decide in seconds whether to reach out or explore the work.
 
 ## Product Purpose
 
-A one-page hub for Hussam Alraggad's public channels. It should load instantly, make the next action obvious, and feel unmistakably like him: a software engineer with a sense of humor. Success means the visitor emails, follows, or opens a profile without waiting for anything to load.
+A single-page hub that opens with Hussam Alraggad's identity and public channels, then lets visitors explore six live builds. Success means a visitor emails, follows a profile, or opens a project without friction and comes away with a clear sense of the person and the craft.
 
 ## Positioning
 
-Software engineering first, with frontend craft and AI leverage. The page itself is proof of craft: a tiny, fast, accessible page built by hand, not a template with a logo dropped into it.
+Software engineering first, with research depth and front-end craft. The page is itself proof of craft: small, fast, accessible, hand-built, with a custom illustrated mascot that brings the brand's incognito character to life.
 
 ## Operating Context
 
-- Opened from social bios, messages, QR codes, and a phone home screen.
-- Often on a slow or metered connection; first paint must be near-instant.
-- The visitor arrives knowing little or nothing; the page must explain who he is in one line.
+- Opened from social bios, messages, QR codes and phone home screens, often on mobile data.
+- First paint must be fast; the contact sheet is the top priority.
+- Visitors may scroll to browse projects or jump straight to a channel.
 - Deployed as a static GitHub Pages project site at `hussamalraggad.github.io/my_link_tree/`.
 
 ## Capabilities and Constraints
 
-- HTML and CSS only, plus a JSON-LD metadata block. No build step, framework, package manager, CDN, or executable JavaScript.
-- Total first-load weight under 100 KB, including type and the mark.
-- Links work without JavaScript; there is no client-side behavior code.
-- Six confirmed channels: Email, GitHub, LinkedIn, Dribbble, Behance, Instagram.
-- The supplied character-face logo is the identity mark. No photo.
-- No analytics, cookies, tracking pixels, or third-party requests.
-- No invented employers, clients, metrics, testimonials, or credentials.
+- Static HTML and CSS plus JSON-LD metadata; no framework, build step, package manager, CDN or third-party request.
+- One small inline script (about 1.5 KB) provides hero eye tracking; without JavaScript the page and resting mascot work identically.
+- First load is under 100 KB transferred (about 90 KB gzipped): HTML, CSS, two font subsets, three mascot frames, favicon. Eight eye-direction crops (about 58 KB total) load only after the first fine-pointer move.
+- Six channels: Email, GitHub, LinkedIn, Dribbble, Behance, Instagram.
+- Six hosted projects with verified links and honest status labels: five Live, one Prototype (Maison Fourrure).
+- No analytics, cookies, tracking pixels or third-party requests.
+- No invented employers, metrics, testimonials, client logos or credentials.
 
 ## Brand Commitments
 
-- Public identity: Hussam Alraggad, AI software engineer.
-- The character-face mark (round glasses, large nose, handlebar mustache) is the enduring brand asset, supplied in black, colored, and white.
-- The link page uses the Contact Sheet world: warm paper, ink, mark red, the colored character mark, and very faint black-mark watermarks. The portfolio's Runtime system remains the portfolio's world.
-- Voice: direct, precise, quietly funny. No hype, no buzzword stacks.
-
-## Evidence on Hand
-
-- Logo source files in `logo/` (black, colored, white), 500x500 with transparency.
-- Links and handles confirmed from `portfolio_04`: GitHub `@HussamAlraggad`, LinkedIn `in/hussam-al-raggad`, Dribbble `@HussamAlraggad`, Behance `@HussamAlraggad`, Instagram `@hussam.alraggad.designs`, email `hussamraedalraggad@gmail.com`.
-- No testimonials, client logos, press, or published metrics. None should be fabricated.
+- Palette comes from the colored character mark and README: espresso `#201008`, brown `#603820`, tan `#F0A860`, gold `#E89040`, rust `#D4552F`, rust-deep `#A23A22`, paper `#F4F0E8`, card `#FBF8F1`, ink `#1A1714`.
+- The mustache, glasses and nose character is the enduring mark. The illustrated mascot extends it with eyes and a handleless Arabic coffee finjan; the original mark remains in `logo/` as source.
+- Display face: Bricolage Grotesque ExtraBold (article titles, headings, name). Body and interface: Archivo.
+- Voice: direct, precise, quietly funny. Open to work, research collaborations and engineering work.
 
 ## Product Principles
 
-1. Speed is part of the brand.
-2. One screen, one decision: reach me.
-3. The mark carries the personality; the interface stays precise.
-4. Accessible by default: keyboard, contrast, reduced motion, no-JS.
-5. Nothing that cannot be maintained by hand in two files and a few assets.
+1. Speed is part of the brand: content visible at rest, motion enhances.
+2. Contact first, work second: channels are the first action; projects live below.
+3. One coherent brand world: palette, type, mascot and voice all come from the same character.
+4. Accessible by default: keyboard, contrast, reduced motion, meaningful without JavaScript.
+5. Maintainable by hand in two code files plus assets.
